@@ -13,17 +13,20 @@ services:
     image: rub21/osm-sandbox-dashboard:v17
     env_file:
       - ./.env
+    environment:
+      SANDBOX_DOMAIN: "boxes.osmsandbox.naxadev.com"
     build:
       context: images/dashboard/
       dockerfile: Dockerfile
     volumes:
       - ./images/dashboard/src:/app
-      - /Users/prabin/Desktop/k3s.osmsandbox.naxadev.com.yml:/app/kubeconfig.yml:ro
+      - /Users/samirkoirala/Desktop/k3s.osmsandbox.naxadev.com.yml:/app/kubeconfig.yml:ro
     ports:
       - "8000:8000"
     extra_hosts:
-      - daring-sheathbill:192.168.71.2
-      - k3s.appzite:13.232.119.185
+      - daring-sheathbill:172.16.9.224
+      - k3s.appzite:172.16.9.224
+      - k3d-mycluster-serverlb:host-gateway
     depends_on:
       - db
     # working_dir: /app

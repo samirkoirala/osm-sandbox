@@ -67,6 +67,8 @@ async def create_upgrade_box(box_name, namespace, values_file):
         values_file,
         "--namespace",
         namespace,
+        "--kubeconfig",
+        "/app/kubeconfig.yml",
     ]
     logging.info(f"Running command: {' '.join(command)}")
     deploy_date = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
@@ -90,6 +92,8 @@ async def delete_release(box_name, namespace):
         box_name,
         "--namespace",
         namespace,
+        "--kubeconfig",
+        "/app/kubeconfig.yml",
     ]
     logging.info(f"Running command: {' '.join(command)}")
     try:

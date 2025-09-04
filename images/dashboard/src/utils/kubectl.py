@@ -14,7 +14,7 @@ from kubernetes.config.config_exception import ConfigException
 
 async def describe_release_pods(namespace: str, box_name: str) -> bool:
     try:
-        config.load_kube_config()
+        config.load_kube_config(config_file="/app/kubeconfig.yml")
     except ConfigException:
         config.load_incluster_config()
     v1 = client.CoreV1Api()
@@ -32,7 +32,7 @@ async def describe_release_pods(namespace: str, box_name: str) -> bool:
 
 def list_pods(namespace):
     try:
-        config.load_kube_config()
+        config.load_kube_config(config_file="/app/kubeconfig.yml")
     except ConfigException:
         config.load_incluster_config()
     v1 = client.CoreV1Api()
@@ -74,7 +74,7 @@ def convert_memory_to_mib(memory_kib):
 
 async def list_nodes():
     try:
-        config.load_kube_config()
+        config.load_kube_config(config_file="/app/kubeconfig.yml")
     except ConfigException:
         config.load_incluster_config()
     api_instance = client.CoreV1Api()

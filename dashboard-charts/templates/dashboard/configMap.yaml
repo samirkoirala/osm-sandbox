@@ -47,4 +47,43 @@ data:
     SANDBOX_TM_OAUTH_CLIENT_ID: {{ .Values.dashboard.env.SANDBOX_TM_OAUTH_CLIENT_ID | quote }}
     SANDBOX_TM_OAUTH_CLIENT_SECRET: {{ .Values.dashboard.env.SANDBOX_TM_OAUTH_CLIENT_SECRET | quote }}
 
+    # OSM Seed Template Configuration
+    SANDBOX_ENVIRONMENT: {{ .Values.dashboard.env.SANDBOX_ENVIRONMENT | quote }}
+    SANDBOX_CLOUD_PROVIDER: {{ .Values.dashboard.env.SANDBOX_CLOUD_PROVIDER | quote }}
+    SANDBOX_AWS_S3_BUCKET: {{ .Values.dashboard.env.SANDBOX_AWS_S3_BUCKET | quote }}
+    SANDBOX_AWS_SSL_ARN: {{ .Values.dashboard.env.SANDBOX_AWS_SSL_ARN | quote }}
+    SANDBOX_SERVICE_TYPE: {{ .Values.dashboard.env.SANDBOX_SERVICE_TYPE | quote }}
+    SANDBOX_CREATE_CLUSTER_ISSUER: {{ .Values.dashboard.env.SANDBOX_CREATE_CLUSTER_ISSUER | quote }}
+    SANDBOX_ADMIN_EMAIL: {{ .Values.dashboard.env.SANDBOX_ADMIN_EMAIL | quote }}
+    SANDBOX_BASE_DOMAIN: {{ .Values.dashboard.env.SANDBOX_BASE_DOMAIN | quote }}
+    
+    # Database Configuration
+    SANDBOX_DB_ENABLED: {{ .Values.dashboard.env.SANDBOX_DB_ENABLED | quote }}
+    SANDBOX_NODE_SELECTOR_ENABLED: {{ .Values.dashboard.env.SANDBOX_NODE_SELECTOR_ENABLED | quote }}
+    SANDBOX_NODE_SELECTOR_LABEL_KEY: {{ .Values.dashboard.env.SANDBOX_NODE_SELECTOR_LABEL_KEY | quote }}
+    SANDBOX_LOG_STATEMENT: {{ .Values.dashboard.env.SANDBOX_LOG_STATEMENT | quote }}
+    SANDBOX_PERSISTENCE_DISK_ENABLED: {{ .Values.dashboard.env.SANDBOX_PERSISTENCE_DISK_ENABLED | quote }}
+    SANDBOX_DB_RESOURCES_ENABLED: {{ .Values.dashboard.env.SANDBOX_DB_RESOURCES_ENABLED | quote }}
+    SANDBOX_DB_SHARED_MEMORY_SIZE: {{ .Values.dashboard.env.SANDBOX_DB_SHARED_MEMORY_SIZE | quote }}
+    SANDBOX_DB_LIVENESS_PROBE_EXEC: {{ .Values.dashboard.env.SANDBOX_DB_LIVENESS_PROBE_EXEC | quote }}
+    
+    # Web Configuration
+    SANDBOX_WEB_ENABLED: {{ .Values.dashboard.env.SANDBOX_WEB_ENABLED | quote }}
+    SANDBOX_WEB_REPLICA_COUNT: {{ .Values.dashboard.env.SANDBOX_WEB_REPLICA_COUNT | quote }}
+    SANDBOX_WEB_LB_TIMEOUT: {{ .Values.dashboard.env.SANDBOX_WEB_LB_TIMEOUT | quote }}
+    SANDBOX_NEW_RELIC_LICENSE_KEY: {{ .Values.dashboard.env.SANDBOX_NEW_RELIC_LICENSE_KEY | quote }}
+    SANDBOX_NEW_RELIC_APP_NAME: {{ .Values.dashboard.env.SANDBOX_NEW_RELIC_APP_NAME | quote }}
+    SANDBOX_WEB_RESOURCES_ENABLED: {{ .Values.dashboard.env.SANDBOX_WEB_RESOURCES_ENABLED | quote }}
+    SANDBOX_WEB_AUTOSCALING_ENABLED: {{ .Values.dashboard.env.SANDBOX_WEB_AUTOSCALING_ENABLED | quote }}
+    SANDBOX_WEB_MIN_REPLICAS: {{ .Values.dashboard.env.SANDBOX_WEB_MIN_REPLICAS | quote }}
+    SANDBOX_WEB_MAX_REPLICAS: {{ .Values.dashboard.env.SANDBOX_WEB_MAX_REPLICAS | quote }}
+    SANDBOX_WEB_CPU_UTILIZATION: {{ .Values.dashboard.env.SANDBOX_WEB_CPU_UTILIZATION | quote }}
+    SANDBOX_WEB_SHARED_MEMORY_SIZE: {{ .Values.dashboard.env.SANDBOX_WEB_SHARED_MEMORY_SIZE | quote }}
+    
+    # Other Components
+    SANDBOX_POPULATE_APIDB_RESOURCES_ENABLED: {{ .Values.dashboard.env.SANDBOX_POPULATE_APIDB_RESOURCES_ENABLED | quote }}
+    SANDBOX_MEMCACHED_ENABLED: {{ .Values.dashboard.env.SANDBOX_MEMCACHED_ENABLED | quote }}
+    SANDBOX_MEMCACHED_RESOURCES_ENABLED: {{ .Values.dashboard.env.SANDBOX_MEMCACHED_RESOURCES_ENABLED | quote }}
+    SANDBOX_TM_OAUTH_CLIENT_SECRET_HASHED: {{ .Values.dashboard.env.SANDBOX_TM_OAUTH_CLIENT_SECRET_HASHED | quote }}
+
 {{- end }}

@@ -1,0 +1,87 @@
+environment: {{ENVIRONMENT}}
+
+# Service configuration
+serviceType: {{SERVICE_TYPE}}
+
+db:
+  enabled: true
+  image:
+    name: "postgres"
+    tag: "{{POSTGRES_VERSION}}"
+  nodeSelector:
+    enabled: {{DB_NODE_SELECTOR_ENABLED}}
+    label_key: nodegroup_type
+    label_value: {{DB_NODE_SELECTOR_VALUE}}
+  env:
+    POSTGRES_DB: {{POSTGRES_DB}}
+    POSTGRES_USER: {{POSTGRES_USER}}
+    POSTGRES_PASSWORD: {{POSTGRES_PASSWORD}}
+    LOG_STATEMENT: "{{POSTGRES_LOG_STATEMENT}}"
+  persistenceDisk:
+    enabled: {{DB_PERSISTENCE_ENABLED}}
+    mountPath: /var/lib/postgresql/data
+    subPath: ""
+  resources:
+    enabled: {{DB_RESOURCES_ENABLED}}
+    requests:
+      memory: "{{DB_MEMORY_REQUEST}}"
+      cpu: "{{DB_CPU_REQUEST}}"
+    limits:
+      memory: "{{DB_MEMORY_LIMIT}}"
+      cpu: "{{DB_CPU_LIMIT}}"
+  sharedMemorySize: {{DB_SHARED_MEMORY}}
+  livenessProbeExec: {{DB_LIVENESS_PROBE}}
+
+dashboard:
+  enabled: true
+  nodeSelector:
+    enabled: {{DASHBOARD_NODE_SELECTOR_ENABLED}}
+    label_key: nodegroup_type
+    label_value: {{DASHBOARD_NODE_SELECTOR_VALUE}}
+  resources:
+    enabled: {{DASHBOARD_RESOURCES_ENABLED}}
+  image:
+    name: "{{DASHBOARD_IMAGE_NAME}}"
+    tag: "{{DASHBOARD_IMAGE_TAG}}"
+  env:
+    ENVIRONMENT: {{ENVIRONMENT}}
+    
+    # Dashboard OAuth Configuration
+    OSM_CLIENT_ID: "{{OSM_CLIENT_ID}}"
+    OSM_CLIENT_SECRET: "{{OSM_CLIENT_SECRET}}"
+    REDIRECT_URI: "{{REDIRECT_URI}}"
+    OSM_INSTANCE_URL: "{{OSM_INSTANCE_URL}}"
+    OSM_INSTANCE_SCOPES: "{{OSM_INSTANCE_SCOPES}}"
+    ACCESS_TOKEN_EXPIRE_MINUTES: "{{ACCESS_TOKEN_EXPIRE_MINUTES}}"
+    SECRET_KEY: "{{SECRET_KEY}}"
+    
+    # Sandbox Configuration
+    SANDBOX_DOMAIN: "{{SANDBOX_DOMAIN}}"
+    SANDBOX_PG_DB_PORT: "{{SANDBOX_PG_DB_PORT}}"
+    SANDBOX_PG_DB_USER: "{{SANDBOX_PG_DB_USER}}"
+    SANDBOX_PG_DB_PASSWORD: "{{SANDBOX_PG_DB_PASSWORD}}"
+    SANDBOX_PG_DB_NAME: "{{SANDBOX_PG_DB_NAME}}"
+    OSM_SANDBOX_CHART: "{{OSM_SANDBOX_CHART}}"
+    SANDBOX_BACKUP_FILE_URL: "{{SANDBOX_BACKUP_FILE_URL}}"
+    
+    # Sandbox Mailer Configuration
+    SANDBOX_MAILER_ADDRESS: "{{SANDBOX_MAILER_ADDRESS}}"
+    SANDBOX_MAILER_DOMAIN: "{{SANDBOX_MAILER_DOMAIN}}"
+    SANDBOX_MAILER_USERNAME: "{{SANDBOX_MAILER_USERNAME}}"
+    SANDBOX_MAILER_PASSWORD: "{{SANDBOX_MAILER_PASSWORD}}"
+    SANDBOX_MAILER_FROM: "{{SANDBOX_MAILER_FROM}}"
+    
+    # Sandbox OAuth Configuration
+    SANDBOX_OSM_id_key: "{{SANDBOX_OSM_ID_KEY}}"
+    SANDBOX_OAUTH_CLIENT_ID: "{{SANDBOX_OAUTH_CLIENT_ID}}"
+    SANDBOX_OAUTH_KEY: "{{SANDBOX_OAUTH_KEY}}"
+    
+    # Sandbox External Services
+    SANDBOX_NOMINATIM_URL: "{{SANDBOX_NOMINATIM_URL}}"
+    SANDBOX_OVERPASS_URL: "{{SANDBOX_OVERPASS_URL}}"
+    SANDBOX_ORGANIZATION_NAME: "{{SANDBOX_ORGANIZATION_NAME}}"
+    SANDBOX_WEBSITE_STATUS: "{{SANDBOX_WEBSITE_STATUS}}"
+    
+    # Tasking Manager OAuth
+    SANDBOX_TM_OAUTH_CLIENT_ID: "{{SANDBOX_TM_OAUTH_CLIENT_ID}}"
+    SANDBOX_TM_OAUTH_CLIENT_SECRET: "{{SANDBOX_TM_OAUTH_CLIENT_SECRET}}"

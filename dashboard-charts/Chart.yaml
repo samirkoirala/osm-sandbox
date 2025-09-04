@@ -7,4 +7,4 @@ home: https://github.com/GeoCompas/osm-sandbox-dashboard
 sources:
   - https://github.com/GeoCompas/osm-sandbox-dashboard
 kubeVersion: '>=1.15.0-0'
-tillerVersion: '>=2.11.0-0'
+# tillerVersion: '>=2.11.0-0'
